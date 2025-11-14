@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleMate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="config.js"></script>
+  <script src="js/app.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <style>body { min-height: max(884px, 100dvh); }</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex h-screen flex-col">
+  <header class="flex items-center justify-between p-4 sticky top-0 bg-background-light dark:bg-background-dark z-10">
+    <span class="material-symbols-outlined text-3xl">menu</span>
+    <h2 class="text-xl font-bold">StyleMate</h2>
+    <span class="material-symbols-outlined text-3xl">notifications</span>
+  </header>
+
+  <main class="flex-1 p-4">
+    <p id="weather-info" class="text-center mb-3">Loading weather...</p>
+
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+      <!-- <div class="bg-cover bg-center aspect-square" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHl7q7MkPhhR3XzNRYTUvTVS0wbSPLjgvKGypfuuEFOybPk7VzN5lLbFNaqNvuoQqzSIxPkqMOlB5VeYYD2LvDLcC0QHA4SEH3wRylbUH3gQc1ibIZHsNd2fBtU0_g2IgtSQlr0AqLpOvgU3xVGAoAyC7U4wow0FyUVm_yZ8rpeu_TtUL8TPtmGAbxorJh0iXmIVRKGOL_8ZBruFefocrIUvWV51qjeWBwk09rtOkpzQ3uwNxO16hidJlQf-_qh0GIIAdWNWiI5yA')"></div> -->
+      <div class="p-4">
+        <p class="text-xl font-bold">Today's Look</p>
+        <p class="text-gray-500 dark:text-gray-400 outfit-description">Casual and comfy.</p>
+
+        <div class="grid grid-cols-3 gap-4 mt-4">
+          <div class="flex flex-col items-center gap-2" data-item="top">
+            <div class="item-img w-full aspect-square bg-cover bg-center rounded-lg" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDHl7q7MkPhhR3XzNRYTUvTVS0wbSPLjgvKGypfuuEFOybPk7VzN5lLbFNaqNvuoQqzSIxPkqMOlB5VeYYD2LvDLcC0QHA4SEH3wRylbUH3gQc1ibIZHsNd2fBtU0_g2IgtSQlr0AqLpOvgU3xVGAoAyC7U4wow0FyUVm_yZ8rpeu_TtUL8TPtmGAbxorJh0iXmIVRKGOL_8ZBruFefocrIUvWV51qjeWBwk09rtOkpzQ3uwNxO16hidJlQf-_qh0GIIAdWNWiI5yA')"></div>
+            <p class="text-sm font-medium">Light T-Shirt</p>
+          </div>
+          <div class="flex flex-col items-center gap-2" data-item="bottom">
+            <div class="item-img w-full aspect-square bg-cover bg-center rounded-lg" style="background-image: url('https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
+            <p class="text-sm font-medium">Blue Jeans</p>
+          </div>
+          <div class="flex flex-col items-center gap-2" data-item="shoes">
+            <div class="item-img w-full aspect-square bg-cover bg-center rounded-lg" style="background-image: url('https://images.pexels.com/photos/1464625/pexels-photo-1464625.jpeg?auto=compress&cs=tinysrgb&w=600')"></div>
+            <p class="text-sm font-medium">White Sneakers</p>
+          </div>
+          <div class="flex flex-col items-center gap-2 hidden" data-item="accessory">
+            <div class="item-img w-full aspect-square bg-cover bg-center rounded-lg"></div>
+            <p class="text-sm font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-3 mt-4">
+      <button class="flex items-center gap-2 px-5 py-3 bg-primary rounded-xl font-bold text-sm">
+        <span class="material-symbols-outlined">bookmark</span> Save
+      </button>
+      <button id="regenerate-btn" class="flex items-center gap-2 px-5 py-3 bg-secondary rounded-xl font-bold text-sm">
+        <span class="material-symbols-outlined">refresh</span> Regenerate
+      </button>
+      <button class="flex items-center gap-2 px-5 py-3 border border-gray-300 dark:border-gray-600 rounded-xl font-bold text-sm">
+        <span class="material-symbols-outlined">star</span> Rate
+      </button>
+    </div>
+  </main>
+
+  <nav class="flex border-t bg-white dark:bg-gray-800 px-4 py-2">
+    <a href="home.html" class="flex-1 text-center text-primary"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">home</span><p class="text-xs">Home</p></a>
+    <a href="wardrobe.html" class="flex-1 text-center text-gray-500"><span class="material-symbols-outlined">checkroom</span><p class="text-xs">Wardrobe</p></a>
+    <a href="saved.html" class="flex-1 text-center text-gray-500"><span class="material-symbols-outlined">favorite</span><p class="text-xs">Saved</p></a>
+    <a href="profile.html" class="flex-1 text-center text-gray-500"><span class="material-symbols-outlined">person</span><p class="text-xs">Profile</p></a>
+  </nav>
+</div>
+</body>
+</html>

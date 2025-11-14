@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StyleMate - Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="config.js"></script>
+  <script src="js/app.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <style>
+    body { min-height: max(884px, 100dvh); }
+    input, select { color: #fff !important; }
+    input::placeholder { color: #bbb !important; opacity: 1; }
+    .selected {
+      border-color: #F5E6E8 !important;
+      background-color: rgba(245, 230, 232, 0.2) !important;
+    }
+    .dark .selected {
+      background-color: rgba(245, 230, 232, 0.1) !important;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex h-screen flex-col">
+  <!-- Header -->
+  <header class="flex items-center justify-between p-4 sticky top-0 bg-background-light dark:bg-background-dark z-10 border-b border-gray-200 dark:border-gray-800">
+    <a href="home.html"><span class="material-symbols-outlined">arrow_back</span></a>
+    <h1 class="text-xl font-bold">My Profile</h1>
+    <span class="material-symbols-outlined">edit</span>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 p-6">
+    <form id="profile-form" class="space-y-6 max-w-md mx-auto">
+      <!-- Name -->
+      <div>
+        <label class="block text-sm font-medium mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">person</span> Name
+        </label>
+        <input id="profile-name" type="text" placeholder="Type your name" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"/>
+      </div>
+
+      <!-- Gender -->
+      <div>
+        <label class="block text-sm font-medium mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">transgender</span> Gender
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="gender-label flex items-center justify-center p-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 cursor-pointer transition-all hover:border-primary/50">
+            <input type="radio" name="gender" value="Male" class="hidden"/>
+            <span class="material-symbols-outlined mr-2">male</span> Male
+          </label>
+          <label class="gender-label flex items-center justify-center p-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 cursor-pointer transition-all hover:border-primary/50">
+            <input type="radio" name="gender" value="Female" class="hidden"/>
+            <span class="material-symbols-outlined mr-2">female</span> Female
+          </label>
+        </div>
+      </div>
+
+      <!-- Body Type -->
+      <div>
+        <label class="block text-sm font-medium mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">accessibility_new</span> Body Type
+        </label>
+        <div class="grid grid-cols-3 gap-3">
+          <label class="bodytype-label flex flex-col items-center p-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 cursor-pointer transition-all hover:border-primary/50">
+            <input type="radio" name="bodytype" value="Hourglass" class="hidden"/>
+            <div class="w-12 h-12 mb-2 bg-cover bg-center" style="background-image: url('https://cdn-icons-png.flaticon.com/512/3889/3889548.png')"></div>
+            <span class="text-xs">Hourglass</span>
+          </label>
+          <label class="bodytype-label flex flex-col items-center p-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 cursor-pointer transition-all hover:border-primary/50">
+            <input type="radio" name="bodytype" value="Pear" class="hidden"/>
+            <div class="w-12 h-12 mb-2 bg-cover bg-center" style="background-image: url('https://png.pngtree.com/png-clipart/20190705/original/pngtree-pear-icon-vector-illustration-in-line-style-for-any-purpose-png-image_4257257.jpg')"></div>
+            <span class="text-xs">Pear</span>
+          </label>
+          <label class="bodytype-label flex flex-col items-center p-4 rounded-xl border-2 border-gray-300 dark:border-gray-600 cursor-pointer transition-all hover:border-primary/50">
+            <input type="radio" name="bodytype" value="Rectangle" class="hidden"/>
+            <div class="w-12 h-12 mb-2 bg-cover bg-center" style="background-image: url('https://cdn.creazilla.com/icons/3216519/rectangle-icon-size_512.png')"></div>
+            <span class="text-xs">Rectangle</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Preferred Styles -->
+      <div>
+        <label class="block text-sm font-medium mb-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">auto_awesome</span> Preferred Styles
+        </label>
+        <input id="profile-styles" type="text" placeholder="Casual, Vintage, Streetwear" class="w-full p-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800"/>
+        <p class="text-xs text-gray-500 mt-1">Separate with commas</p>
+      </div>
+
+      <!-- Save Button -->
+      <button type="submit" class="w-full bg-primary text-black py-4 rounded-xl font-bold text-lg shadow-lg hover:scale-105 transition">
+        Save Profile
+      </button>
+    </form>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="flex border-t bg-white dark:bg-gray-800 px-4 py-2">
+    <a href="home.html" class="flex-1 text-center text-gray-500"><span class="material-symbols-outlined">home</span><p class="text-xs">Home</p></a>
+    <a href="wardrobe.html" class="flex-1 text-center text-gray-500"><span class="material-symbols-outlined">checkroom</span><p class="text-xs">Wardrobe</p></a>
+    <a href="saved.html" class="flex-1 text-center text-gray-500"><span class="material-symbols-outlined">favorite</span><p class="text-xs">Saved</p></a>
+    <a href="profile.html" class="flex-1 text-center text-primary"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">person</span><p class="text-xs">Profile</p></a>
+  </nav>
+</div>
+
+<script>
+  // Visual selection
+  function selectOption(label) {
+    // Remove from all siblings
+    label.parentElement.querySelectorAll('label').forEach(l => l.classList.remove('selected'));
+    // Add to clicked
+    label.classList.add('selected');
+    label.querySelector('input').checked = true;
+  }
+
+  // Attach click to all radio labels
+  document.querySelectorAll('.gender-label, .bodytype-label').forEach(label => {
+    label.addEventListener('click', () => selectOption(label));
+  });
+
+  // Load saved profile
+  document.addEventListener('DOMContentLoaded', () => {
+    const saved = JSON.parse(localStorage.getItem('stylemate-profile') || '{}');
+
+    if (saved.name) document.getElementById('profile-name').value = saved.name;
+    if (saved.preferredStyles) document.getElementById('profile-styles').value = saved.preferredStyles.join(', ');
+
+    if (saved.gender) {
+      const el = document.querySelector(`input[name="gender"][value="${saved.gender}"]`);
+      if (el) el.parentElement.classList.add('selected');
+    }
+    if (saved.bodyType) {
+      const el = document.querySelector(`input[name="bodytype"][value="${saved.bodyType}"]`);
+      if (el) el.parentElement.classList.add('selected');
+    }
+  });
+
+  // Save profile
+  document.getElementById('profile-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('profile-name').value.trim() || 'User';
+    const gender = document.querySelector('input[name="gender"]:checked')?.value || '';
+    const bodyType = document.querySelector('input[name="bodytype"]:checked')?.value || '';
+    const stylesInput = document.getElementById('profile-styles').value;
+    const preferredStyles = stylesInput.split(',').map(s => s.trim()).filter(Boolean);
+
+    const profile = { name, gender, bodyType, preferredStyles };
+    localStorage.setItem('stylemate-profile', JSON.stringify(profile));
+    alert('Profile saved!');
+  });
+</script>
+</body>
+</html>
